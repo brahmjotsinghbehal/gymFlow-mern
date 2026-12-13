@@ -120,3 +120,13 @@ gymflow/
 ## License
 
 MIT
+
+## Project Credits
+
+Made by:
+
+- Yash Makkar — 2410992919
+- Brahmjot Singh — 2410993153
+- Tiya Garg — 2410992572
+- Paras Dhiman — 2410992554
+- Parnika Nagpal
