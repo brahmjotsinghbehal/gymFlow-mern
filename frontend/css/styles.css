@@ -197,6 +197,71 @@ html, body {
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
 
+.command-palette-option {
+  justify-content: space-between;
+  border: 1px solid transparent;
+}
+
+.command-palette-option.is-active {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.command-palette-option-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.command-palette-option-main strong {
+  color: var(--text);
+}
+
+.command-palette-option-detail {
+  color: var(--text-muted);
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.command-palette-search {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.command-palette-hint,
+.command-palette-status {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.command-palette-results {
+  max-height: 280px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.command-palette-group-label {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 6px;
+  text-transform: uppercase;
+}
+
+.command-palette-status {
+  padding: 8px 6px;
+  line-height: 1.5;
+}
+
 .nav-item svg {
   width: 16px;
   height: 16px;
