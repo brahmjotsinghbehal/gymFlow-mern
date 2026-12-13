@@ -84,7 +84,7 @@ On startup, the database seeds sample data for two gyms so you can test both nor
 ```bash
 npm test
 ```
-Runs the end-to-end API test suite (`backend/test/api.test.js`) covering health checks, JWT login, multi-tenant data isolation, member CRUD, Multer avatar uploads, attendance toggling, GST receipts, and reports.
+Runs the end-to-end API test suite (`backend/test/api.test.js`) covering health checks, JWT Token login, multi-tenant data isolation, member CRUD, Multer avatar uploads, attendance toggling, GST receipts, and reports.
 
 ---
 
