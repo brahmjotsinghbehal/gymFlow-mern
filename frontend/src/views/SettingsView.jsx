@@ -110,7 +110,7 @@ export function SettingsView() {
   const updateField = (k) => (e) => setProfileForm((p) => ({ ...p, [k]: e.target.value }));
 
   return (
-    <div className="page-enter" style={{ padding: '24px 0 0' }}>
+    <div className="page-shell page-enter">
       <div className="page-header">
         <div>
           <h1 className="page-title">Settings</h1>
@@ -194,35 +194,37 @@ export function SettingsView() {
                   <Icons.Plus size={14} /> Add User
                 </button>
               </div>
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>User</th>
-                    <th>Email</th>
-                    <th>Role</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {users.map((u) => (
-                    <tr key={u._id}>
-                      <td>
-                        <div className="member-cell">
-                          <div className="member-avatar" style={{ width: 26, height: 26, fontSize: 11 }}>{u.name.charAt(0)}</div>
-                          <span className="member-name">{u.name}</span>
-                        </div>
-                      </td>
-                      <td style={{ color: 'var(--text-secondary)' }}>{u.email}</td>
-                      <td>
-                        <span className={`badge ${u.role === 'owner' ? 'badge-success' : 'badge-neutral'}`} style={{ textTransform: 'capitalize' }}>
-                          {u.role}
-                        </span>
-                      </td>
-                      <td><span className="badge badge-success">Active</span></td>
+              <div className="table-scroll">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>User</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Status</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {users.map((u) => (
+                      <tr key={u._id}>
+                        <td>
+                          <div className="member-cell">
+                            <div className="member-avatar" style={{ width: 26, height: 26, fontSize: 11 }}>{u.name.charAt(0)}</div>
+                            <span className="member-name">{u.name}</span>
+                          </div>
+                        </td>
+                        <td style={{ color: 'var(--text-secondary)' }}>{u.email}</td>
+                        <td>
+                          <span className={`badge ${u.role === 'owner' ? 'badge-success' : 'badge-neutral'}`} style={{ textTransform: 'capitalize' }}>
+                            {u.role}
+                          </span>
+                        </td>
+                        <td><span className="badge badge-success">Active</span></td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
 

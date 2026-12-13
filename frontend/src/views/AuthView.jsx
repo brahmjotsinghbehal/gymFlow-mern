@@ -65,33 +65,11 @@ export function AuthView({ onLoginSuccess }) {
   };
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        width: '100vw',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: 'var(--bg)',
-        padding: 24,
-        position: 'relative',
-        zIndex: 1,
-      }}
-    >
+    <div className="auth-page">
       <div className="auth-theme-toggle-wrap">
         <ThemeToggle showLabel />
       </div>
-      <div
-        className="auth-card page-enter"
-        style={{
-          width: '100%',
-          maxWidth: 380,
-          background: 'var(--surface)',
-          border: '1px solid var(--border)',
-          borderRadius: 'var(--radius-lg)',
-          padding: '32px 28px',
-        }}
-      >
+      <div className="auth-card page-enter">
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 24 }}>
           <div className="brand-glyph">G</div>
           <div style={{ fontWeight: 800, fontSize: 16, letterSpacing: '-0.02em' }}>GYMFLOW</div>

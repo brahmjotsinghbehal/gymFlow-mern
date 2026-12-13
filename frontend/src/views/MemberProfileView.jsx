@@ -86,8 +86,8 @@ export function MemberProfileView({ memberId, navigate }) {
   const m = data?.member;
 
   return (
-    <div className="page-enter" style={{ padding: '24px 0 0' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 16 }}>
+    <div className="page-shell page-enter">
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
         <button className="btn btn-ghost btn-sm" style={{ paddingLeft: 4 }} onClick={() => navigate('#/members')}>
           <Icons.ArrowLeft size={15} /> Back to Members
         </button>
@@ -97,8 +97,8 @@ export function MemberProfileView({ memberId, navigate }) {
         <div style={{ color: 'var(--text-muted)', fontSize: 13 }}>Loading member details...</div>
       ) : (
         <>
-          <div className="page-header" style={{ alignItems: 'center', borderBottom: '1px solid var(--border)', paddingBottom: 20 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <div className="page-header profile-header">
+            <div className="profile-identity">
               <div
                 className="member-avatar"
                 style={{
@@ -209,8 +209,8 @@ export function MemberProfileView({ memberId, navigate }) {
             <div className="dashboard-grid page-enter">
               <div>
                 <div className="section-card">
-                  <div className="section-card-title" style={{ marginBottom: 16 }}>Membership Details</div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 16 }}>
+                  <div className="section-card-title" style={{ marginBottom: 14 }}>Membership Details</div>
+                  <div className="detail-grid-2">
                     <div>
                       <div style={{ fontSize: 11, textTransform: 'uppercase', color: 'var(--text-muted)', fontWeight: 600 }}>Current Plan</div>
                       <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text)', marginTop: 2 }}>{m.planName}</div>
@@ -352,36 +352,38 @@ export function MemberProfileView({ memberId, navigate }) {
                   <div className="empty-state-subtitle">Member has not checked in during the last 30 days.</div>
                 </div>
               ) : (
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Date</th>
-                      <th>Check-In</th>
-                      <th>Check-Out</th>
-                      <th>Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.attendance.map((r) => (
-                      <tr key={r._id}>
-                        <td className="number-tabular">{r.date}</td>
-                        <td className="number-tabular">
-                          {new Date(r.checkInTime).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
-                        </td>
-                        <td className="number-tabular">
-                          {r.checkOutTime
-                            ? new Date(r.checkOutTime).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
-                            : '—'}
-                        </td>
-                        <td>
-                          <span className={`badge ${r.status === 'in_gym' ? 'badge-success' : 'badge-neutral'}`}>
-                            {r.status === 'in_gym' ? 'In Gym' : 'Completed'}
-                          </span>
-                        </td>
+                <div className="table-scroll">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Check-In</th>
+                        <th>Check-Out</th>
+                        <th>Status</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {data.attendance.map((r) => (
+                        <tr key={r._id}>
+                          <td className="number-tabular">{r.date}</td>
+                          <td className="number-tabular">
+                            {new Date(r.checkInTime).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })}
+                          </td>
+                          <td className="number-tabular">
+                            {r.checkOutTime
+                              ? new Date(r.checkOutTime).toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
+                              : '—'}
+                          </td>
+                          <td>
+                            <span className={`badge ${r.status === 'in_gym' ? 'badge-success' : 'badge-neutral'}`}>
+                              {r.status === 'in_gym' ? 'In Gym' : 'Completed'}
+                            </span>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               )}
             </div>
           )}
@@ -395,80 +397,84 @@ export function MemberProfileView({ memberId, navigate }) {
                   <div className="empty-state-subtitle">No recorded billing transactions for this member.</div>
                 </div>
               ) : (
-                <table className="data-table">
-                  <thead>
-                    <tr>
-                      <th>Receipt #</th>
-                      <th>Date</th>
-                      <th>Plan</th>
-                      <th>Amount</th>
-                      <th>Method</th>
-                      <th>Status</th>
-                      <th style={{ textAlign: 'right' }}>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.payments.map((p) => (
-                      <tr key={p._id}>
-                        <td>
-                          <strong className="number-tabular" style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
-                            {p.receiptNumber}
-                          </strong>
-                        </td>
-                        <td className="number-tabular" style={{ color: 'var(--text-secondary)' }}>
-                          {new Date(p.paymentDate).toLocaleDateString('en-IN')}
-                        </td>
-                        <td>{p.planName}</td>
-                        <td className="number-tabular" style={{ fontWeight: 700 }}>
-                          ₹{p.totalAmount.toLocaleString('en-IN')}
-                        </td>
-                        <td><span className="badge badge-neutral">{p.paymentMethod}</span></td>
-                        <td><span className="badge badge-success">Paid</span></td>
-                        <td style={{ textAlign: 'right' }}>
-                          <button className="btn btn-secondary btn-sm" onClick={() => setReceiptId(p._id)}>
-                            <Icons.Receipt size={14} /> View Receipt
-                          </button>
-                        </td>
+                <div className="table-scroll">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Receipt #</th>
+                        <th>Date</th>
+                        <th>Plan</th>
+                        <th>Amount</th>
+                        <th>Method</th>
+                        <th>Status</th>
+                        <th style={{ textAlign: 'right' }}>Action</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {data.payments.map((p) => (
+                        <tr key={p._id}>
+                          <td>
+                            <strong className="number-tabular" style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>
+                              {p.receiptNumber}
+                            </strong>
+                          </td>
+                          <td className="number-tabular" style={{ color: 'var(--text-secondary)' }}>
+                            {new Date(p.paymentDate).toLocaleDateString('en-IN')}
+                          </td>
+                          <td>{p.planName}</td>
+                          <td className="number-tabular" style={{ fontWeight: 700 }}>
+                            ₹{p.totalAmount.toLocaleString('en-IN')}
+                          </td>
+                          <td><span className="badge badge-neutral">{p.paymentMethod}</span></td>
+                          <td><span className="badge badge-success">Paid</span></td>
+                          <td style={{ textAlign: 'right' }}>
+                            <button className="btn btn-secondary btn-sm" onClick={() => setReceiptId(p._id)}>
+                              <Icons.Receipt size={14} /> View Receipt
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               )}
             </div>
           )}
 
           {tab === 'history' && (
             <div className="table-container page-enter">
-              <table className="data-table">
-                <thead>
-                  <tr>
-                    <th>Plan Name</th>
-                    <th>Fee</th>
-                    <th>Start Date</th>
-                    <th>End Date</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {!data.subscriptions.length ? (
+              <div className="table-scroll">
+                <table className="data-table">
+                  <thead>
                     <tr>
-                      <td colSpan="5" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 24 }}>
-                        No historical renewals recorded.
-                      </td>
+                      <th>Plan Name</th>
+                      <th>Fee</th>
+                      <th>Start Date</th>
+                      <th>End Date</th>
+                      <th>Status</th>
                     </tr>
-                  ) : (
-                    data.subscriptions.map((s) => (
-                      <tr key={s._id}>
-                        <td><strong>{s.planName}</strong></td>
-                        <td className="number-tabular">₹{s.amount.toLocaleString('en-IN')}</td>
-                        <td className="number-tabular">{new Date(s.startDate).toLocaleDateString('en-IN')}</td>
-                        <td className="number-tabular">{new Date(s.endDate).toLocaleDateString('en-IN')}</td>
-                        <td><span className="badge badge-neutral" style={{ textTransform: 'capitalize' }}>{s.status}</span></td>
+                  </thead>
+                  <tbody>
+                    {!data.subscriptions.length ? (
+                      <tr>
+                        <td colSpan="5" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 24 }}>
+                          No historical renewals recorded.
+                        </td>
                       </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
+                    ) : (
+                      data.subscriptions.map((s) => (
+                        <tr key={s._id}>
+                          <td><strong>{s.planName}</strong></td>
+                          <td className="number-tabular">₹{s.amount.toLocaleString('en-IN')}</td>
+                          <td className="number-tabular">{new Date(s.startDate).toLocaleDateString('en-IN')}</td>
+                          <td className="number-tabular">{new Date(s.endDate).toLocaleDateString('en-IN')}</td>
+                          <td><span className="badge badge-neutral" style={{ textTransform: 'capitalize' }}>{s.status}</span></td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
         </>

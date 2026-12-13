@@ -86,7 +86,7 @@ export function PaymentsView({ openNewOnMount = false }) {
   const updateField = (k) => (e) => setForm((p) => ({ ...p, [k]: e.target.value }));
 
   return (
-    <div className="page-enter" style={{ padding: '24px 0 0' }}>
+    <div className="page-shell page-enter">
       <div className="page-header">
         <div>
           <h1 className="page-title">Billing & Payments</h1>
@@ -100,7 +100,7 @@ export function PaymentsView({ openNewOnMount = false }) {
       </div>
 
       {/* Financial KPI Cards */}
-      <div className="kpi-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', marginBottom: 24 }}>
+      <div className="kpi-grid kpi-grid-3">
         <div className="kpi-card">
           <span className="kpi-title">Today's Revenue</span>
           <div className="kpi-value number-tabular">₹{summary.todayRevenue.toLocaleString('en-IN')}</div>
@@ -135,10 +135,10 @@ export function PaymentsView({ openNewOnMount = false }) {
             />
           </div>
 
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div className="table-filters-row">
             <select
               className="form-select"
-              style={{ padding: '4px 8px', fontSize: 12, width: 'auto' }}
+              style={{ padding: '5px 10px', fontSize: 12, width: 'auto' }}
               value={status}
               onChange={(e) => setStatus(e.target.value)}
             >

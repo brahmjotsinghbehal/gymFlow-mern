@@ -95,7 +95,7 @@ export function AttendanceView() {
     : [];
 
   return (
-    <div className="page-enter" style={{ padding: '24px 0 0' }}>
+    <div className="page-shell page-enter">
       <div className="page-header">
         <div>
           <h1 className="page-title">Attendance Desk</h1>
@@ -109,8 +109,8 @@ export function AttendanceView() {
       </div>
 
       {/* Fast Check-in Bar */}
-      <div className="section-card" style={{ marginBottom: 20, padding: '16px 20px' }}>
-        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+      <div className="section-card" style={{ marginBottom: 16, padding: '14px 16px' }}>
+        <div className="attendance-checkin-row">
           <div style={{ position: 'relative', flex: 1 }}>
             <input
               type="text"
@@ -132,6 +132,7 @@ export function AttendanceView() {
 
             {dropdownOpen && (
               <div
+                className="dropdown-enter"
                 style={{
                   position: 'absolute',
                   top: 'calc(100% + 4px)',
@@ -188,7 +189,7 @@ export function AttendanceView() {
       </div>
 
       {/* KPI Summary */}
-      <div className="kpi-grid" style={{ gridTemplateColumns: 'repeat(3, 1fr)', marginBottom: 20 }}>
+      <div className="kpi-grid kpi-grid-3">
         <div className="kpi-card">
           <span className="kpi-title">Checked In Today</span>
           <div className="kpi-value number-tabular">{summary.total}</div>

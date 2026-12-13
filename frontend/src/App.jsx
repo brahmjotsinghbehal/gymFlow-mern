@@ -101,11 +101,13 @@ function GymFlowShell() {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setCmdOpen((prev) => !prev);
+      } else if (e.key === 'Escape' && sidebarOpen) {
+        setSidebarOpen(false);
       }
     };
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [sidebarOpen]);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -176,14 +178,32 @@ function GymFlowShell() {
   return (
     <>
       <div className="app-shell">
+        {sidebarOpen && (
+          <div
+            className="sidebar-backdrop"
+            onClick={() => setSidebarOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
         {/* Sidebar */}
-        <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
+        <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`} aria-label="Primary navigation">
           <div className="sidebar-header">
             <a href="#/dashboard" className="brand-link">
               <div className="brand-glyph">G</div>
               <span>GymFlow</span>
             </a>
-            <span className="brand-badge">SaaS</span>
+            <div className="sidebar-header-right">
+              <span className="brand-badge">SaaS</span>
+              <button
+                type="button"
+                className="sidebar-close-btn"
+                onClick={() => setSidebarOpen(false)}
+                aria-label="Close navigation menu"
+              >
+                <Icons.X size={16} />
+              </button>
+            </div>
           </div>
 
           <nav className="sidebar-nav">
@@ -235,7 +255,13 @@ function GymFlowShell() {
         <div className="main-wrapper">
           <header className="topbar">
             <div className="topbar-left">
-              <button className="mobile-menu-btn" onClick={() => setSidebarOpen((o) => !o)}>
+              <button
+                type="button"
+                className="mobile-menu-btn"
+                onClick={() => setSidebarOpen((o) => !o)}
+                aria-label="Open navigation menu"
+                aria-expanded={sidebarOpen}
+              >
                 <Icons.Menu size={18} />
               </button>
               <div className="breadcrumb-nav">

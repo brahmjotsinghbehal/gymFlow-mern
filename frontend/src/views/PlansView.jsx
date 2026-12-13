@@ -111,7 +111,7 @@ export function PlansView({ openNewOnMount = false }) {
   const updateField = (k) => (e) => setForm((p) => ({ ...p, [k]: e.target.value }));
 
   return (
-    <div className="page-enter" style={{ padding: '24px 0 0' }}>
+    <div className="page-shell page-enter">
       <div className="page-header">
         <div>
           <h1 className="page-title">Membership Plans</h1>

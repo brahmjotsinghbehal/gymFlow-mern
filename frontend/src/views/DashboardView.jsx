@@ -2,6 +2,7 @@ import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { Api } from '../api';
 import { Icons } from '../components/Icons';
 import { RevenueChart, AttendanceBars } from '../components/Charts';
+import { CommandCenter } from '../components/CommandCenter';
 import { useToast } from '../components/Toast';
 
 const PROJECT_CREATORS = [
@@ -27,6 +28,7 @@ function getInitials(name = '') {
 
 export function DashboardView({ navigate }) {
   const [data, setData] = useState(null);
+  const [reportData, setReportData] = useState(null);
   const [attendanceTrend, setAttendanceTrend] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -59,12 +61,11 @@ export function DashboardView({ navigate }) {
         throw new Error(reason);
       }
 
-      if (
-        reportResult.status === 'fulfilled' &&
-        reportResult.value?.success &&
-        Array.isArray(reportResult.value.data?.attendanceTrend)
-      ) {
-        setAttendanceTrend(reportResult.value.data.attendanceTrend);
+      if (reportResult.status === 'fulfilled' && reportResult.value?.success) {
+        setReportData(reportResult.value.data);
+        if (Array.isArray(reportResult.value.data?.attendanceTrend)) {
+          setAttendanceTrend(reportResult.value.data.attendanceTrend);
+        }
       }
     } catch (err) {
       setError(err.message || 'Failed to load dashboard data.');
@@ -185,6 +186,14 @@ export function DashboardView({ navigate }) {
           </button>
         </div>
       )}
+
+      {/* GymFlow Command Center */}
+      <CommandCenter
+        data={data}
+        reportData={reportData}
+        loading={loading}
+        navigate={navigate}
+      />
 
       {/* KPI Metric Row */}
       <section className="kpi-grid dash-kpi-grid" aria-label="Key performance indicators">

@@ -58,7 +58,7 @@ export function ReportsView({ navigate }) {
   const totalRev = data?.revenueByMethod?.reduce((acc, x) => acc + x.amount, 0) || 0;
 
   return (
-    <div className="page-enter" style={{ padding: '24px 0 0' }}>
+    <div className="page-shell page-enter">
       <div className="page-header">
         <div>
           <h1 className="page-title">Executive Reports</h1>
@@ -71,29 +71,41 @@ export function ReportsView({ navigate }) {
         </div>
       </div>
 
-      <div className="kpi-grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)', marginBottom: 24 }}>
-        <div className="kpi-card">
-          <span className="kpi-title">Total Enrolled</span>
-          <div className="kpi-value number-tabular">{m?.total ?? 0}</div>
-          <div className="kpi-subtext">Lifetime roster</div>
-        </div>
-        <div className="kpi-card">
-          <span className="kpi-title">Active Retention</span>
-          <div className="kpi-value number-tabular" style={{ color: 'var(--accent)' }}>
-            {m ? `${m.retentionRate}%` : '0%'}
-          </div>
-          <div className="kpi-subtext"><span className="indicator-positive">Active vs Lapsed ratio</span></div>
-        </div>
-        <div className="kpi-card">
-          <span className="kpi-title">Expiring / At-Risk</span>
-          <div className="kpi-value number-tabular" style={{ color: 'var(--warning)' }}>{m?.expiringSoon ?? 0}</div>
-          <div className="kpi-subtext">Requires follow-up</div>
-        </div>
-        <div className="kpi-card">
-          <span className="kpi-title">Churned / Expired</span>
-          <div className="kpi-value number-tabular" style={{ color: 'var(--danger)' }}>{m?.expired ?? 0}</div>
-          <div className="kpi-subtext">Past due date</div>
-        </div>
+      <div className="kpi-grid">
+        {!data ? (
+          [1, 2, 3, 4].map((i) => (
+            <div key={i} className="kpi-card dash-skeleton-card">
+              <div className="skeleton-line" style={{ width: '48%', height: 11 }} />
+              <div className="skeleton-line" style={{ width: '58%', height: 24 }} />
+              <div className="skeleton-line" style={{ width: '52%', height: 11 }} />
+            </div>
+          ))
+        ) : (
+          <>
+            <div className="kpi-card">
+              <span className="kpi-title">Total Enrolled</span>
+              <div className="kpi-value number-tabular">{m?.total ?? 0}</div>
+              <div className="kpi-subtext">Lifetime roster</div>
+            </div>
+            <div className="kpi-card">
+              <span className="kpi-title">Active Retention</span>
+              <div className="kpi-value number-tabular" style={{ color: 'var(--accent)' }}>
+                {m ? `${m.retentionRate}%` : '0%'}
+              </div>
+              <div className="kpi-subtext"><span className="indicator-positive">Active vs Lapsed ratio</span></div>
+            </div>
+            <div className="kpi-card">
+              <span className="kpi-title">Expiring / At-Risk</span>
+              <div className="kpi-value number-tabular" style={{ color: 'var(--warning)' }}>{m?.expiringSoon ?? 0}</div>
+              <div className="kpi-subtext">Requires follow-up</div>
+            </div>
+            <div className="kpi-card">
+              <span className="kpi-title">Churned / Expired</span>
+              <div className="kpi-value number-tabular" style={{ color: 'var(--danger)' }}>{m?.expired ?? 0}</div>
+              <div className="kpi-subtext">Past due date</div>
+            </div>
+          </>
+        )}
       </div>
 
       <div className="dashboard-grid">
@@ -122,49 +134,51 @@ export function ReportsView({ navigate }) {
         </div>
       </div>
 
-      <div className="table-container" style={{ marginTop: 24 }}>
+      <div className="table-container" style={{ marginTop: 20 }}>
         <div className="table-toolbar">
           <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)' }}>Revenue Breakdown by Payment Channel</div>
         </div>
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Payment Channel</th>
-              <th>Transactions</th>
-              <th>Total Collected</th>
-              <th style={{ textAlign: 'right' }}>Share of Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {!data ? (
+        <div className="table-scroll">
+          <table className="data-table">
+            <thead>
               <tr>
-                <td colSpan="4" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 24 }}>
-                  Loading breakdown...
-                </td>
+                <th>Payment Channel</th>
+                <th>Transactions</th>
+                <th>Total Collected</th>
+                <th style={{ textAlign: 'right' }}>Share of Total</th>
               </tr>
-            ) : !data.revenueByMethod.length ? (
-              <tr>
-                <td colSpan="4" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 24 }}>
-                  No revenue data recorded yet.
-                </td>
-              </tr>
-            ) : (
-              data.revenueByMethod.map((item) => {
-                const sharePct = totalRev > 0 ? Math.round((item.amount / totalRev) * 100) : 0;
-                return (
-                  <tr key={item.method}>
-                    <td><strong>{item.method}</strong></td>
-                    <td className="number-tabular">{item.count}</td>
-                    <td className="number-tabular" style={{ fontWeight: 700 }}>₹{item.amount.toLocaleString('en-IN')}</td>
-                    <td style={{ textAlign: 'right' }}>
-                      <span className="badge badge-neutral">{sharePct}%</span>
-                    </td>
-                  </tr>
-                );
-              })
-            )}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {!data ? (
+                <tr>
+                  <td colSpan="4" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 24 }}>
+                    Loading breakdown...
+                  </td>
+                </tr>
+              ) : !data.revenueByMethod.length ? (
+                <tr>
+                  <td colSpan="4" style={{ textAlign: 'center', color: 'var(--text-muted)', padding: 24 }}>
+                    No revenue data recorded yet.
+                  </td>
+                </tr>
+              ) : (
+                data.revenueByMethod.map((item) => {
+                  const sharePct = totalRev > 0 ? Math.round((item.amount / totalRev) * 100) : 0;
+                  return (
+                    <tr key={item.method}>
+                      <td><strong>{item.method}</strong></td>
+                      <td className="number-tabular">{item.count}</td>
+                      <td className="number-tabular" style={{ fontWeight: 700 }}>₹{item.amount.toLocaleString('en-IN')}</td>
+                      <td style={{ textAlign: 'right' }}>
+                        <span className="badge badge-neutral">{sharePct}%</span>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* ML Peak Rush Heatmap */}
