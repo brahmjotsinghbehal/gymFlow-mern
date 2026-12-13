@@ -4,6 +4,14 @@ import { Icons } from '../components/Icons';
 import { RevenueChart, AttendanceBars } from '../components/Charts';
 import { useToast } from '../components/Toast';
 
+const PROJECT_CREATORS = [
+  { name: 'Yash Makkar', id: '2410992919' },
+  { name: 'Brahmjot Singh', id: '2410993153' },
+  { name: 'Tiya Garg', id: '2410992572' },
+  { name: 'Paras Dhiman', id: '2410992554' },
+  { name: 'Parnika Nagpal' },
+];
+
 export function DashboardView({ navigate }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -261,6 +269,21 @@ export function DashboardView({ navigate }) {
           </button>
         </div>
       </div>
+
+      <section className="project-credit-card" aria-labelledby="project-credit-title">
+        <div className="project-credit-heading">
+          <span className="badge badge-neutral">Project Team</span>
+          <h2 id="project-credit-title">Made by</h2>
+        </div>
+        <ul className="project-credit-list">
+          {PROJECT_CREATORS.map((creator) => (
+            <li className="project-credit-item" key={creator.name}>
+              <span className="project-credit-name">{creator.name}</span>
+              {creator.id && <span className="project-credit-id">ID {creator.id}</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

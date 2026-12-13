@@ -834,6 +834,62 @@ html, body {
   gap: 10px;
 }
 
+.project-credit-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  margin-top: 20px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.project-credit-heading {
+  display: flex;
+  flex: 0 0 150px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.project-credit-heading h2 {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.project-credit-list {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project-credit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px 10px;
+  border-left: 2px solid var(--accent);
+}
+
+.project-credit-name {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.project-credit-id {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
 /* Data Table Component */
 .table-container {
   background-color: var(--surface);
@@ -1355,6 +1411,13 @@ html, body {
 }
 
 @media (max-width: 768px) {
+  .project-credit-card {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .project-credit-heading {
+    flex-basis: auto;
+  }
   .sidebar {
     position: fixed;
     top: 0;
