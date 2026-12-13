@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Icons } from './Icons';
 
-function parseTrendPercent(label) {
+export function parseTrendPercent(label) {
   if (typeof label !== 'string') return null;
   const match = label.match(/[+-]?\d+(\.\d+)?/);
   return match ? Number(match[0]) : null;

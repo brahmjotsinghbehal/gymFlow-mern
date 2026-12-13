@@ -2,7 +2,7 @@ import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { Api } from '../api';
 import { Icons } from '../components/Icons';
 import { RevenueChart, AttendanceBars } from '../components/Charts';
-import { CommandCenter } from '../components/CommandCenter';
+import { CommandCenter, parseTrendPercent } from '../components/CommandCenter';
 import { useToast } from '../components/Toast';
 
 const PROJECT_CREATORS = [
@@ -12,12 +12,6 @@ const PROJECT_CREATORS = [
   { name: 'Paras Dhiman', id: '2410992554' },
   { name: 'Parnika Nagpal' },
 ];
-
-function parseTrendPercent(label) {
-  if (typeof label !== 'string') return null;
-  const match = label.match(/[+-]?\d+(\.\d+)?/);
-  return match ? Number(match[0]) : null;
-}
 
 function getInitials(name = '') {
   const parts = name.trim().split(/\s+/).filter(Boolean);

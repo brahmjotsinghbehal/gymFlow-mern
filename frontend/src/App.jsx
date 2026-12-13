@@ -272,11 +272,16 @@ function GymFlowShell() {
             </div>
 
             <div className="topbar-right">
-              <div className="global-search-trigger" onClick={() => setCmdOpen(true)}>
+              <button
+                type="button"
+                className="global-search-trigger"
+                onClick={() => setCmdOpen(true)}
+                aria-label="Open quick search"
+              >
                 <Icons.Search size={14} />
                 <span>Quick search...</span>
                 <span className="kbd-shortcut">Ctrl K</span>
-              </div>
+              </button>
 
               <ThemeToggle />
 

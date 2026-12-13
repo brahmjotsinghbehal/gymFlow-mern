@@ -162,11 +162,6 @@ export const Icons = {
       <rect width="12" height="8" x="6" y="14" />
     </Svg>
   ),
-  Sparkle: (p) => (
-    <Svg {...p}>
-      <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" />
-    </Svg>
-  ),
   Refresh: (p) => (
     <Svg {...p}>
       <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
