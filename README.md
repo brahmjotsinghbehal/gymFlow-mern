@@ -1,5 +1,7 @@
 # GymFlow
 
+[Project architecture and technical documentation](./PROJECT_ARCHITECTURE_AND_TECH_DOCS.md)
+
 A multi-tenant gym management SaaS application built with **React**, **Node.js**, **Express**, **MongoDB**, **JWT**, and **Multer**.
 
 GymFlow is designed to replace slow, cluttered gym admin panels with a fast, dark-first interface for managing members, front-desk check-ins, subscriptions, GST billing, trainers, and group classes.
