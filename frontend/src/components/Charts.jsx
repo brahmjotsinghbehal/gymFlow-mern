@@ -85,9 +85,9 @@ export function RevenueChart({ data = [], currencySymbol = '₹' }) {
       >
         <defs>
           <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#10E57A" stopOpacity="0.24" />
-            <stop offset="75%" stopColor="#10E57A" stopOpacity="0.04" />
-            <stop offset="100%" stopColor="#10E57A" stopOpacity="0.0" />
+            <stop offset="0%" stopColor="var(--chart-line)" stopOpacity="0.24" />
+            <stop offset="75%" stopColor="var(--chart-line)" stopOpacity="0.04" />
+            <stop offset="100%" stopColor="var(--chart-line)" stopOpacity="0.0" />
           </linearGradient>
         </defs>
 
@@ -99,7 +99,7 @@ export function RevenueChart({ data = [], currencySymbol = '₹' }) {
               y1={tick.y}
               x2={width - padding.right}
               y2={tick.y}
-              stroke={idx === 0 ? '#27272A' : '#1E1E22'}
+              stroke={idx === 0 ? 'var(--chart-axis)' : 'var(--chart-grid)'}
               strokeDasharray={idx === 0 ? undefined : '3,3'}
               strokeWidth="1"
             />
@@ -108,7 +108,7 @@ export function RevenueChart({ data = [], currencySymbol = '₹' }) {
               y={tick.y + 3.5}
               fontSize="10"
               fontWeight="500"
-              fill="#71717A"
+              fill="var(--chart-tick)"
               textAnchor="end"
               fontFamily="var(--font-mono)"
             >
@@ -122,7 +122,7 @@ export function RevenueChart({ data = [], currencySymbol = '₹' }) {
         <path
           d={pathD}
           fill="none"
-          stroke="#10E57A"
+          stroke="var(--chart-line)"
           strokeWidth="2.25"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -136,7 +136,7 @@ export function RevenueChart({ data = [], currencySymbol = '₹' }) {
             y1={padding.top}
             x2={activePoint.x}
             y2={padding.top + chartH}
-            stroke="rgba(16, 229, 122, 0.32)"
+            stroke="var(--chart-crosshair)"
             strokeDasharray="3,3"
             strokeWidth="1"
           />
@@ -156,15 +156,15 @@ export function RevenueChart({ data = [], currencySymbol = '₹' }) {
                   cx={p.x}
                   cy={p.y}
                   r="9"
-                  fill="rgba(16, 229, 122, 0.16)"
+                  fill="var(--chart-halo)"
                 />
               )}
               <circle
                 cx={p.x}
                 cy={p.y}
                 r={isActive ? '5' : isLast ? '4' : '3.25'}
-                fill={isActive ? '#10E57A' : '#09090B'}
-                stroke="#10E57A"
+                fill={isActive ? 'var(--chart-line)' : 'var(--chart-point-fill)'}
+                stroke="var(--chart-line)"
                 strokeWidth="2"
                 style={{ transition: 'r 120ms ease, fill 120ms ease' }}
               />
@@ -173,7 +173,7 @@ export function RevenueChart({ data = [], currencySymbol = '₹' }) {
                 y={height - 8}
                 fontSize="11"
                 fontWeight={isActive || isLast ? '600' : '500'}
-                fill={isActive ? '#FAFAFA' : '#71717A'}
+                fill={isActive ? 'var(--chart-label-active)' : 'var(--chart-tick)'}
                 textAnchor="middle"
                 fontFamily="var(--font-sans)"
               >
@@ -282,7 +282,7 @@ export function AttendanceBars({ data = [] }) {
               y1={tick.y}
               x2={width - padding.right}
               y2={tick.y}
-              stroke={idx === 0 ? '#27272A' : '#1E1E22'}
+              stroke={idx === 0 ? 'var(--chart-axis)' : 'var(--chart-grid)'}
               strokeDasharray={idx === 0 ? undefined : '3,3'}
               strokeWidth="1"
             />
@@ -291,7 +291,7 @@ export function AttendanceBars({ data = [] }) {
               y={tick.y + 3.5}
               fontSize="10"
               fontWeight="500"
-              fill="#71717A"
+              fill="var(--chart-tick)"
               textAnchor="end"
               fontFamily="var(--font-mono)"
             >
@@ -304,13 +304,13 @@ export function AttendanceBars({ data = [] }) {
           const isActive = activeIndex === i;
           const fill = b.isLatest
             ? isActive
-              ? '#2ef28e'
-              : '#10E57A'
+              ? 'var(--chart-bar-latest-hover)'
+              : 'var(--chart-bar-latest)'
             : isActive
-            ? '#52525b'
+            ? 'var(--chart-bar-hover)'
             : b.count > 0
-            ? '#33333a'
-            : '#1f1f24';
+            ? 'var(--chart-bar)'
+            : 'var(--chart-bar-empty)';
 
           return (
             <g key={`${b.day}-${i}`} className="bar-group">
@@ -333,7 +333,7 @@ export function AttendanceBars({ data = [] }) {
                   y={b.y - 6}
                   fontSize="10"
                   fontWeight={isActive || b.isLatest ? '700' : '600'}
-                  fill={isActive || b.isLatest ? '#FAFAFA' : '#A1A1AA'}
+                  fill={isActive || b.isLatest ? 'var(--chart-label-active)' : 'var(--chart-value-label)'}
                   textAnchor="middle"
                   fontFamily="var(--font-mono)"
                 >
@@ -345,7 +345,7 @@ export function AttendanceBars({ data = [] }) {
                 y={height - 8}
                 fontSize="11"
                 fontWeight={isActive || b.isLatest ? '600' : '500'}
-                fill={isActive ? '#FAFAFA' : b.isLatest ? '#10E57A' : '#71717A'}
+                fill={isActive ? 'var(--chart-label-active)' : b.isLatest ? 'var(--chart-line)' : 'var(--chart-tick)'}
                 textAnchor="middle"
                 fontFamily="var(--font-sans)"
               >

@@ -134,7 +134,7 @@ export function MemberProfileView({ memberId, navigate }) {
                     justifyContent: 'center',
                     cursor: 'pointer',
                     color: 'var(--text-secondary)',
-                    boxShadow: '0 2px 5px rgba(0,0,0,0.4)',
+                    boxShadow: 'var(--shadow-sm)',
                   }}
                   title="Upload Photo"
                 >

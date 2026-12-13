@@ -143,7 +143,7 @@ export function AttendanceView() {
                   maxHeight: 240,
                   overflowY: 'auto',
                   zIndex: 50,
-                  boxShadow: '0 10px 25px rgba(0,0,0,0.5)',
+                  boxShadow: 'var(--shadow-md)',
                 }}
               >
                 {!matches.length ? (

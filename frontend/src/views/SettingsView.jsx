@@ -3,8 +3,10 @@ import { Api } from '../api';
 import { Icons } from '../components/Icons';
 import { Modal } from '../components/Modal';
 import { useToast } from '../components/Toast';
+import { useTheme } from '../context/ThemeContext';
 
 export function SettingsView() {
+  const { theme, setTheme } = useTheme();
   const [section, setSection] = useState('profile');
   const [gym, setGym] = useState(null);
   const [users, setUsers] = useState([]);
@@ -252,12 +254,33 @@ export function SettingsView() {
             <div className="section-card page-enter" style={{ maxWidth: 640 }}>
               <div className="section-card-title" style={{ marginBottom: 16 }}>Interface & System</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14, fontSize: 13 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-subtle)', paddingBottom: 10 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', borderBottom: '1px solid var(--border-subtle)', paddingBottom: 12 }}>
                   <div>
-                    <strong style={{ color: 'var(--text)' }}>Dark-First Visual System</strong>
-                    <div style={{ color: 'var(--text-muted)', fontSize: 12 }}>Charcoal canvas (#09090B) with 1px zinc borders.</div>
+                    <strong style={{ color: 'var(--text)' }}>Appearance Theme</strong>
+                    <div style={{ color: 'var(--text-muted)', fontSize: 12 }}>
+                      Choose between Dark Mode (default) and Light Mode. Saved automatically to this device.
+                    </div>
                   </div>
-                  <span className="badge badge-success">Active Default</span>
+                  <div className="theme-segmented" role="group" aria-label="Theme preference">
+                    <button
+                      type="button"
+                      className={`theme-segmented-btn ${theme === 'dark' ? 'active' : ''}`}
+                      onClick={() => setTheme('dark')}
+                      aria-pressed={theme === 'dark'}
+                    >
+                      <Icons.Moon size={13} />
+                      <span>Dark</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`theme-segmented-btn ${theme === 'light' ? 'active' : ''}`}
+                      onClick={() => setTheme('light')}
+                      aria-pressed={theme === 'light'}
+                    >
+                      <Icons.Sun size={13} />
+                      <span>Light</span>
+                    </button>
+                  </div>
                 </div>
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>

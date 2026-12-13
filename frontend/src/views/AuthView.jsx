@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Api } from '../api';
 import { useToast } from '../components/Toast';
+import { ThemeToggle } from '../components/ThemeToggle';
 
 export function AuthView({ onLoginSuccess }) {
   const [mode, setMode] = useState('login');
@@ -77,8 +78,11 @@ export function AuthView({ onLoginSuccess }) {
         zIndex: 1,
       }}
     >
+      <div className="auth-theme-toggle-wrap">
+        <ThemeToggle showLabel />
+      </div>
       <div
-        className="page-enter"
+        className="auth-card page-enter"
         style={{
           width: '100%',
           maxWidth: 380,

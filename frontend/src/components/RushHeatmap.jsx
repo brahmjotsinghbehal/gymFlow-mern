@@ -63,8 +63,10 @@ export function RushHeatmap({ heatmap }) {
                       style={{
                         height: 22,
                         borderRadius: 3,
-                        backgroundColor: `rgba(16, 229, 122, ${alpha})`,
-                        border: isPeak ? '1px solid #FAFAFA' : '1px solid rgba(255,255,255,0.04)',
+                        backgroundColor: `rgba(var(--heatmap-rgb), ${alpha})`,
+                        border: isPeak
+                          ? '1px solid var(--heatmap-peak-border)'
+                          : '1px solid var(--heatmap-border)',
                         cursor: 'pointer',
                         transition: 'transform 120ms ease, border-color 120ms ease',
                       }}

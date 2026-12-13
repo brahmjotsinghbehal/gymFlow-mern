@@ -3,6 +3,8 @@ import { Api } from './api';
 import { Icons } from './components/Icons';
 import { ToastProvider, useToast } from './components/Toast';
 import { CommandPalette } from './components/CommandPalette';
+import { ThemeProvider } from './context/ThemeContext';
+import { ThemeToggle } from './components/ThemeToggle';
 
 import { AuthView } from './views/AuthView';
 import { DashboardView } from './views/DashboardView';
@@ -250,6 +252,8 @@ function GymFlowShell() {
                 <span className="kbd-shortcut">Ctrl K</span>
               </div>
 
+              <ThemeToggle />
+
               <div className="live-presence-indicator" title="Live status">
                 <span className="pulse-dot" />
                 <span>{clock}</span>
@@ -270,8 +274,10 @@ function GymFlowShell() {
 
 export default function App() {
   return (
-    <ToastProvider>
-      <GymFlowShell />
-    </ToastProvider>
+    <ThemeProvider>
+      <ToastProvider>
+        <GymFlowShell />
+      </ToastProvider>
+    </ThemeProvider>
   );
 }
