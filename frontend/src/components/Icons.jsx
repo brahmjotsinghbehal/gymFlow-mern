@@ -167,4 +167,30 @@ export const Icons = {
       <path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1" />
     </Svg>
   ),
+  Refresh: (p) => (
+    <Svg {...p}>
+      <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+      <path d="M21 3v5h-5" />
+      <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+      <path d="M8 16H3v5" />
+    </Svg>
+  ),
+  TrendingUp: (p) => (
+    <Svg {...p}>
+      <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" />
+      <polyline points="16 7 22 7 22 13" />
+    </Svg>
+  ),
+  TrendingDown: (p) => (
+    <Svg {...p}>
+      <polyline points="22 17 13.5 8.5 8.5 13.5 2 7" />
+      <polyline points="16 17 22 17 22 11" />
+    </Svg>
+  ),
+  ArrowUpRight: (p) => (
+    <Svg {...p}>
+      <path d="M7 7h10v10" />
+      <path d="M7 17 17 7" />
+    </Svg>
+  ),
 };
