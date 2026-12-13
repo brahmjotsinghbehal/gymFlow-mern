@@ -40,6 +40,8 @@ export function DashboardView({ navigate }) {
   const greetingTime = hour >= 17 ? 'Good evening' : hour >= 12 ? 'Good afternoon' : 'Good morning';
 
   const kpis = data?.kpis;
+  const revenueChangeLabel = kpis?.monthlyRevenue?.changeLabel || '+14.2%';
+  const revenueChangeValue = Number(revenueChangeLabel.replace('%', ''));
   const sampleDays = [
     { day: 'Mon', count: 48 },
     { day: 'Tue', count: 52 },
@@ -144,7 +146,9 @@ export function DashboardView({ navigate }) {
               <div className="chart-title">Revenue Trajectory</div>
               <div className="chart-big-number">{kpis?.monthlyRevenue?.formatted || '₹0'}</div>
             </div>
-            <span className="badge badge-success">{kpis?.monthlyRevenue?.changeLabel || '+14.2%'}</span>
+            <span className={`badge ${revenueChangeValue < 0 ? 'badge-danger' : 'badge-success'}`}>
+              {revenueChangeLabel}
+            </span>
           </div>
           <div style={{ minHeight: 180, width: '100%' }}>
             <RevenueChart data={data?.chartData || []} />
