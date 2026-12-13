@@ -4,7 +4,7 @@ import { Icons } from '../components/Icons';
 import { Modal } from '../components/Modal';
 import { useToast } from '../components/Toast';
 
-export function SettingsView({ sakuraEnabled, onToggleSakura }) {
+export function SettingsView() {
   const [section, setSection] = useState('profile');
   const [gym, setGym] = useState(null);
   const [users, setUsers] = useState([]);
@@ -250,21 +250,8 @@ export function SettingsView({ sakuraEnabled, onToggleSakura }) {
 
           {section === 'appearance' && (
             <div className="section-card page-enter" style={{ maxWidth: 640 }}>
-              <div className="section-card-title" style={{ marginBottom: 16 }}>Interface Direction & Ambient Effects</div>
+              <div className="section-card-title" style={{ marginBottom: 16 }}>Interface & System</div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 14, fontSize: 13 }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-subtle)', paddingBottom: 10 }}>
-                  <div>
-                    <strong style={{ color: 'var(--text)' }}>Ambient Sakura Petals (`sakura-rain`)</strong>
-                    <div style={{ color: 'var(--text-muted)', fontSize: 12 }}>Subtle falling petal canvas overlay across the interface.</div>
-                  </div>
-                  <button
-                    className={`btn btn-sm ${sakuraEnabled ? 'btn-primary' : 'btn-secondary'}`}
-                    onClick={onToggleSakura}
-                  >
-                    {sakuraEnabled ? 'Enabled' : 'Disabled'}
-                  </button>
-                </div>
-
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid var(--border-subtle)', paddingBottom: 10 }}>
                   <div>
                     <strong style={{ color: 'var(--text)' }}>Dark-First Visual System</strong>

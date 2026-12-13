@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useCallback } from 'react';
-import { SakuraRain } from 'sakura-rain/react';
 import { Api } from './api';
 import { Icons } from './components/Icons';
 import { ToastProvider, useToast } from './components/Toast';
@@ -51,7 +50,6 @@ function GymFlowShell() {
   const [routeState, setRouteState] = useState(parseHash);
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
-  const [sakuraEnabled, setSakuraEnabled] = useState(true);
   const [clock, setClock] = useState(() =>
     new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' })
   );
@@ -134,16 +132,13 @@ function GymFlowShell() {
 
   if (!user || route === 'auth') {
     return (
-      <>
-        {sakuraEnabled && <SakuraRain count={28} speed={0.8} opacity={[0.25, 0.55]} zIndex={5} />}
-        <AuthView
-          onLoginSuccess={(u, g) => {
-            setUser(u);
-            setGym(g);
-            navigate('#/dashboard');
-          }}
-        />
-      </>
+      <AuthView
+        onLoginSuccess={(u, g) => {
+          setUser(u);
+          setGym(g);
+          navigate('#/dashboard');
+        }}
+      />
     );
   }
 
@@ -170,12 +165,7 @@ function GymFlowShell() {
       case 'reports':
         return <ReportsView navigate={navigate} />;
       case 'settings':
-        return (
-          <SettingsView
-            sakuraEnabled={sakuraEnabled}
-            onToggleSakura={() => setSakuraEnabled((s) => !s)}
-          />
-        );
+        return <SettingsView />;
       default:
         return <DashboardView navigate={navigate} />;
     }
@@ -183,8 +173,6 @@ function GymFlowShell() {
 
   return (
     <>
-      {sakuraEnabled && <SakuraRain count={24} speed={0.75} opacity={[0.2, 0.45]} zIndex={5} />}
-
       <div className="app-shell">
         {/* Sidebar */}
         <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
@@ -256,17 +244,6 @@ function GymFlowShell() {
             </div>
 
             <div className="topbar-right">
-              <button
-                type="button"
-                className={`btn btn-sm ${sakuraEnabled ? 'btn-secondary' : 'btn-ghost'}`}
-                onClick={() => setSakuraEnabled((s) => !s)}
-                title="Toggle ambient sakura petals"
-                style={{ fontSize: 12 }}
-              >
-                <Icons.Sparkle size={14} />
-                <span>{sakuraEnabled ? 'Petals On' : 'Petals Off'}</span>
-              </button>
-
               <div className="global-search-trigger" onClick={() => setCmdOpen(true)}>
                 <Icons.Search size={14} />
                 <span>Quick search...</span>
