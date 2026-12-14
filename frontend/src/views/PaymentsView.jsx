@@ -1,11 +1,13 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Api } from '../api';
 import { Icons } from '../components/Icons';
 import { Modal } from '../components/Modal';
 import { ReceiptModal } from '../components/ReceiptModal';
 import { useToast } from '../components/Toast';
 
-export function PaymentsView({ openNewOnMount = false }) {
+export function PaymentsView() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [payments, setPayments] = useState([]);
   const [summary, setSummary] = useState({ todayRevenue: 0, monthRevenue: 0, pendingAmount: 0 });
   const [members, setMembers] = useState([]);
@@ -13,9 +15,16 @@ export function PaymentsView({ openNewOnMount = false }) {
   const [method, setMethod] = useState('all');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
-  const [recordOpen, setRecordOpen] = useState(openNewOnMount);
+  const [recordOpen, setRecordOpen] = useState(false);
   const [receiptId, setReceiptId] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (searchParams.get('new') === '1') {
+      setRecordOpen(true);
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   const [form, setForm] = useState({
     memberId: '',

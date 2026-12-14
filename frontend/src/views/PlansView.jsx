@@ -1,16 +1,26 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Api } from '../api';
 import { Icons } from '../components/Icons';
 import { Modal } from '../components/Modal';
 import { useToast } from '../components/Toast';
 
-export function PlansView({ openNewOnMount = false }) {
+export function PlansView() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [plans, setPlans] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editingPlan, setEditingPlan] = useState(null);
-  const [modalOpen, setModalOpen] = useState(openNewOnMount);
+  const [modalOpen, setModalOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (searchParams.get('new') === '1') {
+      setEditingPlan(null);
+      setModalOpen(true);
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   const [form, setForm] = useState({
     name: '',

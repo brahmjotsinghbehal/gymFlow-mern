@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Api } from '../api';
 import { Icons } from '../components/Icons';
 import { RevenueChart, AttendanceBars } from '../components/Charts';
@@ -20,7 +21,8 @@ function getInitials(name = '') {
   return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
 }
 
-export function DashboardView({ navigate }) {
+export function DashboardView() {
+  const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [reportData, setReportData] = useState(null);
   const [attendanceTrend, setAttendanceTrend] = useState([]);
@@ -160,7 +162,7 @@ export function DashboardView({ navigate }) {
           <button
             type="button"
             className="btn btn-primary btn-sm"
-            onClick={() => navigate('#/attendance')}
+            onClick={() => navigate('/attendance')}
           >
             <Icons.Attendance size={14} />
             <span>Fast Check-In</span>
@@ -186,7 +188,6 @@ export function DashboardView({ navigate }) {
         data={data}
         reportData={reportData}
         loading={loading}
-        navigate={navigate}
       />
 
       {/* KPI Metric Row */}
@@ -204,7 +205,7 @@ export function DashboardView({ navigate }) {
             <button
               type="button"
               className="kpi-card dash-kpi-card dash-kpi-interactive"
-              onClick={() => navigate('#/members')}
+              onClick={() => navigate('/members')}
             >
               <div className="kpi-header">
                 <span className="kpi-title">Active Members</span>
@@ -234,7 +235,7 @@ export function DashboardView({ navigate }) {
             <button
               type="button"
               className="kpi-card dash-kpi-card dash-kpi-interactive"
-              onClick={() => navigate('#/attendance')}
+              onClick={() => navigate('/attendance')}
             >
               <div className="kpi-header">
                 <span className="kpi-title">Today's Attendance</span>
@@ -257,7 +258,7 @@ export function DashboardView({ navigate }) {
             <button
               type="button"
               className="kpi-card dash-kpi-card dash-kpi-interactive"
-              onClick={() => navigate('#/payments')}
+              onClick={() => navigate('/payments')}
             >
               <div className="kpi-header">
                 <span className="kpi-title">Monthly Revenue</span>
@@ -291,7 +292,7 @@ export function DashboardView({ navigate }) {
             <button
               type="button"
               className="kpi-card dash-kpi-card dash-kpi-interactive"
-              onClick={() => navigate('#/members')}
+              onClick={() => navigate('/members')}
             >
               <div className="kpi-header">
                 <span className="kpi-title">Expiring Soon</span>
@@ -393,7 +394,7 @@ export function DashboardView({ navigate }) {
                 <button
                   type="button"
                   className="badge badge-success dash-badge-btn"
-                  onClick={() => navigate('#/reports')}
+                  onClick={() => navigate('/reports')}
                   title="Inspect full peak rush heatmap in Reports"
                 >
                   Peak: {data.peakRush.summary}
@@ -497,11 +498,11 @@ export function DashboardView({ navigate }) {
           </div>
 
           <div className="dash-panel-footer">
-            <button type="button" className="dash-link-btn" onClick={() => navigate('#/payments')}>
+            <button type="button" className="dash-link-btn" onClick={() => navigate('/payments')}>
               <span>Billing ledger</span>
               <Icons.ArrowUpRight size={13} />
             </button>
-            <button type="button" className="dash-link-btn" onClick={() => navigate('#/attendance')}>
+            <button type="button" className="dash-link-btn" onClick={() => navigate('/attendance')}>
               <span>Attendance desk</span>
               <Icons.ArrowUpRight size={13} />
             </button>
@@ -573,7 +574,7 @@ export function DashboardView({ navigate }) {
                   <button
                     type="button"
                     className="btn btn-secondary btn-sm"
-                    onClick={() => navigate(`#/members/${m.id}`)}
+                    onClick={() => navigate(`/members/${m.id}`)}
                   >
                     Renew
                   </button>
@@ -588,7 +589,7 @@ export function DashboardView({ navigate }) {
       <section className="dash-quick-section" aria-label="Quick operational actions">
         <div className="dash-quick-label">Quick Operational Actions</div>
         <div className="dash-quick-grid">
-          <button type="button" className="dash-quick-card" onClick={() => navigate('#/members?new=1')}>
+          <button type="button" className="dash-quick-card" onClick={() => navigate('/members?new=1')}>
             <span className="dash-quick-icon is-accent">
               <Icons.Plus size={15} />
             </span>
@@ -599,7 +600,7 @@ export function DashboardView({ navigate }) {
             <Icons.ArrowUpRight size={14} className="dash-quick-arrow" />
           </button>
 
-          <button type="button" className="dash-quick-card" onClick={() => navigate('#/payments?new=1')}>
+          <button type="button" className="dash-quick-card" onClick={() => navigate('/payments?new=1')}>
             <span className="dash-quick-icon">
               <Icons.Receipt size={15} />
             </span>
@@ -610,7 +611,7 @@ export function DashboardView({ navigate }) {
             <Icons.ArrowUpRight size={14} className="dash-quick-arrow" />
           </button>
 
-          <button type="button" className="dash-quick-card" onClick={() => navigate('#/attendance')}>
+          <button type="button" className="dash-quick-card" onClick={() => navigate('/attendance')}>
             <span className="dash-quick-icon">
               <Icons.Attendance size={15} />
             </span>
@@ -621,7 +622,7 @@ export function DashboardView({ navigate }) {
             <Icons.ArrowUpRight size={14} className="dash-quick-arrow" />
           </button>
 
-          <button type="button" className="dash-quick-card" onClick={() => navigate('#/plans?new=1')}>
+          <button type="button" className="dash-quick-card" onClick={() => navigate('/plans?new=1')}>
             <span className="dash-quick-icon">
               <Icons.Plans size={15} />
             </span>

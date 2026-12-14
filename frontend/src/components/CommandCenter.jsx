@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Icons } from './Icons';
 
 export function parseTrendPercent(label) {
@@ -7,7 +8,8 @@ export function parseTrendPercent(label) {
   return match ? Number(match[0]) : null;
 }
 
-export function CommandCenter({ data, reportData, loading, navigate }) {
+export function CommandCenter({ data, reportData, loading }) {
+  const navigate = useNavigate();
   const kpis = data?.kpis;
   const memberBreakdown = reportData?.members;
 
@@ -111,7 +113,7 @@ export function CommandCenter({ data, reportData, loading, navigate }) {
           <button
             type="button"
             className="cmd-shortcut-btn is-primary"
-            onClick={() => navigate('#/attendance')}
+            onClick={() => navigate('/attendance')}
           >
             <Icons.Attendance size={13} />
             <span>Check-In</span>
@@ -119,7 +121,7 @@ export function CommandCenter({ data, reportData, loading, navigate }) {
           <button
             type="button"
             className="cmd-shortcut-btn"
-            onClick={() => navigate('#/members?new=1')}
+            onClick={() => navigate('/members?new=1')}
           >
             <Icons.Plus size={13} />
             <span>Member</span>
@@ -127,7 +129,7 @@ export function CommandCenter({ data, reportData, loading, navigate }) {
           <button
             type="button"
             className="cmd-shortcut-btn"
-            onClick={() => navigate('#/payments?new=1')}
+            onClick={() => navigate('/payments?new=1')}
           >
             <Icons.Receipt size={13} />
             <span>Payment</span>
@@ -135,7 +137,7 @@ export function CommandCenter({ data, reportData, loading, navigate }) {
           <button
             type="button"
             className="cmd-shortcut-btn"
-            onClick={() => navigate('#/reports')}
+            onClick={() => navigate('/reports')}
           >
             <Icons.Reports size={13} />
             <span>Reports</span>
@@ -149,7 +151,7 @@ export function CommandCenter({ data, reportData, loading, navigate }) {
         <button
           type="button"
           className="cmd-tile cmd-tile-interactive"
-          onClick={() => navigate('#/attendance')}
+          onClick={() => navigate('/attendance')}
         >
           <div className="cmd-tile-head">
             <span className="cmd-tile-label">Today's Attendance Progress</span>
@@ -207,7 +209,7 @@ export function CommandCenter({ data, reportData, loading, navigate }) {
             <button
               type="button"
               className="cmd-tile-label-btn"
-              onClick={() => navigate('#/members')}
+              onClick={() => navigate('/members')}
             >
               <span>Membership Health</span>
               <Icons.ArrowUpRight size={13} className="cmd-tile-arrow" />
@@ -249,7 +251,7 @@ export function CommandCenter({ data, reportData, loading, navigate }) {
             <button
               type="button"
               className="cmd-urgent-link"
-              onClick={() => navigate(`#/members/${urgentMember.id}`)}
+              onClick={() => navigate(`/members/${urgentMember.id}`)}
             >
               <span className="cmd-urgent-text">
                 <strong>Next expiry:</strong> {urgentMember.name} ({urgentMember.label})
@@ -270,7 +272,7 @@ export function CommandCenter({ data, reportData, loading, navigate }) {
             <button
               type="button"
               className="cmd-tile-label-btn"
-              onClick={() => navigate('#/payments')}
+              onClick={() => navigate('/payments')}
             >
               <span>Revenue Performance</span>
               <Icons.ArrowUpRight size={13} className="cmd-tile-arrow" />
@@ -311,7 +313,7 @@ export function CommandCenter({ data, reportData, loading, navigate }) {
               <button
                 type="button"
                 className="cmd-peak-link"
-                onClick={() => navigate('#/reports')}
+                onClick={() => navigate('/reports')}
               >
                 <span>Peak floor hour:</span>
                 <strong>{data.peakRush.summary}</strong>
@@ -321,7 +323,7 @@ export function CommandCenter({ data, reportData, loading, navigate }) {
               <button
                 type="button"
                 className="cmd-peak-link"
-                onClick={() => navigate('#/reports')}
+                onClick={() => navigate('/reports')}
               >
                 <span>View revenue & retention reports</span>
                 <Icons.ArrowUpRight size={12} />
@@ -347,7 +349,7 @@ export function CommandCenter({ data, reportData, loading, navigate }) {
                   key={ev.id}
                   type="button"
                   className="cmd-pulse-chip"
-                  onClick={() => navigate(isPayment ? '#/payments' : '#/attendance')}
+                  onClick={() => navigate(isPayment ? '/payments' : '/attendance')}
                   title={`${ev.title}: ${ev.subtitle}`}
                 >
                   <span className={`cmd-dot ${isPayment ? 'is-active' : 'is-info'}`} />

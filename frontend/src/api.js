@@ -31,7 +31,7 @@ export const Api = {
     if (!response.ok) {
       if (response.status === 401 && !endpoint.includes('/auth/login') && !endpoint.includes('/auth/register')) {
         this.setToken(null);
-        window.location.hash = '#/auth';
+        window.dispatchEvent(new Event('gymflow:unauthorized'));
       }
       throw new Error(data.message || `Request failed with status ${response.status}`);
     }

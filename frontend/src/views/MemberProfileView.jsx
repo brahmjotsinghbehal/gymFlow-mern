@@ -1,11 +1,14 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Api } from '../api';
 import { Icons } from '../components/Icons';
 import { Modal } from '../components/Modal';
 import { ReceiptModal } from '../components/ReceiptModal';
 import { useToast } from '../components/Toast';
 
-export function MemberProfileView({ memberId, navigate }) {
+export function MemberProfileView() {
+  const { memberId } = useParams();
+  const navigate = useNavigate();
   const [data, setData] = useState(null);
   const [plans, setPlans] = useState([]);
   const [tab, setTab] = useState('overview');
@@ -88,7 +91,7 @@ export function MemberProfileView({ memberId, navigate }) {
   return (
     <div className="page-shell page-enter">
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <button className="btn btn-ghost btn-sm" style={{ paddingLeft: 4 }} onClick={() => navigate('#/members')}>
+        <button className="btn btn-ghost btn-sm" style={{ paddingLeft: 4 }} onClick={() => navigate('/members')}>
           <Icons.ArrowLeft size={15} /> Back to Members
         </button>
       </div>
@@ -179,7 +182,7 @@ export function MemberProfileView({ memberId, navigate }) {
               <button className="btn btn-secondary btn-sm" onClick={handleCheckIn}>
                 <Icons.Attendance size={15} /> Check In
               </button>
-              <button className="btn btn-secondary btn-sm" onClick={() => navigate('#/payments?new=1')}>
+              <button className="btn btn-secondary btn-sm" onClick={() => navigate('/payments?new=1')}>
                 <Icons.Receipt size={15} /> Record Payment
               </button>
               <button className="btn btn-primary btn-sm" onClick={() => setRenewOpen(true)}>

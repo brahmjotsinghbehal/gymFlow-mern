@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Api } from '../api';
 import { Icons } from '../components/Icons';
 import { RevenueChart, AttendanceBars } from '../components/Charts';
 import { RushHeatmap } from '../components/RushHeatmap';
 import { useToast } from '../components/Toast';
 
-export function ReportsView({ navigate }) {
+export function ReportsView() {
+  const navigate = useNavigate();
   const [data, setData] = useState(null);
   const toast = useToast();
 
@@ -264,7 +266,7 @@ export function ReportsView({ navigate }) {
                       <td style={{ textAlign: 'right' }}>
                         <button
                           className="btn btn-secondary btn-sm"
-                          onClick={() => navigate && navigate(`#/members/${p.memberId}`)}
+                          onClick={() => navigate(`/members/${p.memberId}`)}
                         >
                           View
                         </button>

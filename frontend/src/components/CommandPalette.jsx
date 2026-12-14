@@ -1,21 +1,23 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Api } from '../api';
 import { Icons } from './Icons';
 import { Modal } from './Modal';
 
 const NAV_COMMANDS = [
-  { label: 'Go to Dashboard', hash: '#/dashboard', Icon: Icons.Dashboard },
-  { label: 'Go to Members Directory', hash: '#/members', Icon: Icons.Members },
-  { label: 'Go to Fast Attendance Desk', hash: '#/attendance', Icon: Icons.Attendance },
-  { label: 'Go to Membership Plans', hash: '#/plans', Icon: Icons.Plans },
-  { label: 'Go to Payments Ledger', hash: '#/payments', Icon: Icons.Payments },
-  { label: 'Go to Trainers & Staff', hash: '#/trainers', Icon: Icons.Trainers },
-  { label: 'Go to Classes', hash: '#/classes', Icon: Icons.Classes },
-  { label: 'Go to Executive Reports', hash: '#/reports', Icon: Icons.Reports },
-  { label: 'Go to Settings', hash: '#/settings', Icon: Icons.Settings },
+  { label: 'Go to Dashboard', path: '/dashboard', Icon: Icons.Dashboard },
+  { label: 'Go to Members Directory', path: '/members', Icon: Icons.Members },
+  { label: 'Go to Fast Attendance Desk', path: '/attendance', Icon: Icons.Attendance },
+  { label: 'Go to Membership Plans', path: '/plans', Icon: Icons.Plans },
+  { label: 'Go to Payments Ledger', path: '/payments', Icon: Icons.Payments },
+  { label: 'Go to Trainers & Staff', path: '/trainers', Icon: Icons.Trainers },
+  { label: 'Go to Classes', path: '/classes', Icon: Icons.Classes },
+  { label: 'Go to Executive Reports', path: '/reports', Icon: Icons.Reports },
+  { label: 'Go to Settings', path: '/settings', Icon: Icons.Settings },
 ];
 
-export function CommandPalette({ isOpen, onClose, navigate }) {
+export function CommandPalette({ isOpen, onClose }) {
+  const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [members, setMembers] = useState([]);
   const [searchState, setSearchState] = useState('idle');
@@ -74,14 +76,14 @@ export function CommandPalette({ isOpen, onClose, navigate }) {
     label: member.name,
     detail: member.phone,
     Icon: Icons.User,
-    hash: `#/members/${member._id}`,
+    path: `/members/${member._id}`,
     status: member.status,
   }));
   const navEntries = filteredNav.map((command) => ({
-    id: `nav-${command.hash.replace(/[^a-z0-9]/gi, '-')}`,
+    id: `nav-${command.path.replace(/[^a-z0-9]/gi, '-')}`,
     label: command.label,
     Icon: command.Icon,
-    hash: command.hash,
+    path: command.path,
   }));
   const entries = [...memberEntries, ...navEntries];
   const activeEntry = entries[activeIndex];
@@ -94,8 +96,8 @@ export function CommandPalette({ isOpen, onClose, navigate }) {
     });
   }, [query, entries.length]);
 
-  const handleSelect = (hash) => {
-    navigate(hash);
+  const handleSelect = (path) => {
+    navigate(path);
     onClose();
   };
 
@@ -108,7 +110,7 @@ export function CommandPalette({ isOpen, onClose, navigate }) {
       setActiveIndex((current) => (current <= 0 ? entries.length - 1 : current - 1));
     } else if (event.key === 'Enter' && activeEntry) {
       event.preventDefault();
-      handleSelect(activeEntry.hash);
+      handleSelect(activeEntry.path);
     }
   };
 
@@ -124,7 +126,7 @@ export function CommandPalette({ isOpen, onClose, navigate }) {
         aria-setsize={entries.length}
         className={`nav-item command-palette-option ${isActive ? 'is-active' : ''}`}
         onMouseMove={() => setActiveIndex(index)}
-        onClick={() => handleSelect(entry.hash)}
+        onClick={() => handleSelect(entry.path)}
       >
         <div className="command-palette-option-main">
           <entry.Icon size={15} />

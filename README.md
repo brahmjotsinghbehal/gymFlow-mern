@@ -37,7 +37,7 @@ GymFlow runs as a React 19 single-page application served alongside a modular Ex
 
 ## Technologies Used
 
-- **Frontend:** React 19, Vite 8, custom CSS design token system (Dark and Light themes), interactive SVG charts.
+- **Frontend:** React 19, React Router DOM, Vite 8, custom CSS design token system (Dark and Light themes), interactive SVG charts.
 - **Backend:** Node.js, Express 4, Mongoose 8, Multer 2 (multipart image uploads), `dotenv`, `cors`.
 - **Database:** MongoDB (with automatic fallback to `mongodb-memory-server` when `MONGODB_URI` is not configured).
 - **Authentication:** JSON Web Tokens (`jsonwebtoken`) and password hashing with `bcryptjs`.
@@ -80,7 +80,7 @@ gymFlow-mern/
 │   │   ├── context/        # ThemeContext (Dark/Light state and localStorage persistence)
 │   │   ├── views/          # Auth, Dashboard, Members, MemberProfile, Attendance, Plans, Payments, Trainers, Classes, Reports, Settings
 │   │   ├── api.js          # Fetch wrapper with Bearer token injection
-│   │   ├── App.jsx         # Application shell, hash routing, and responsive navigation drawer
+│   │   ├── App.jsx         # Application shell, React Router routes, and responsive navigation drawer
 │   │   └── main.jsx        # React DOM entry point
 │   ├── index.html          # HTML shell with pre-paint theme initialization
 │   └── vite.config.mjs     # Vite build and dev proxy configuration

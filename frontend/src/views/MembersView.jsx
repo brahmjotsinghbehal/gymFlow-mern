@@ -1,18 +1,28 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Api } from '../api';
 import { Icons } from '../components/Icons';
 import { Modal } from '../components/Modal';
 import { useToast } from '../components/Toast';
 
-export function MembersView({ navigate, openNewOnMount = false }) {
+export function MembersView() {
+  const navigate = useNavigate();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [members, setMembers] = useState([]);
   const [plans, setPlans] = useState([]);
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
-  const [addModalOpen, setAddModalOpen] = useState(openNewOnMount);
+  const [addModalOpen, setAddModalOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (searchParams.get('new') === '1') {
+      setAddModalOpen(true);
+      setSearchParams({}, { replace: true });
+    }
+  }, [searchParams, setSearchParams]);
 
   const [form, setForm] = useState({
     name: '',
@@ -258,7 +268,7 @@ export function MembersView({ navigate, openNewOnMount = false }) {
                       <td><span className={`badge ${payClass}`} style={{ textTransform: 'capitalize' }}>{m.paymentStatus}</span></td>
                       <td style={{ textAlign: 'right' }}>
                         <div style={{ display: 'inline-flex', gap: 6 }}>
-                          <button className="btn btn-secondary btn-sm" onClick={() => navigate(`#/members/${m._id}`)}>
+                          <button className="btn btn-secondary btn-sm" onClick={() => navigate(`/members/${m._id}`)}>
                             View
                           </button>
                           <button
